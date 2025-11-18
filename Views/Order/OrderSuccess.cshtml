@@ -1,0 +1,44 @@
+﻿@model LapTrinh.Models.Order
+@{
+    ViewBag.Title = "OrderSuccess";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" type="text/css" href="~/Content/myStyle/CustomerHome.css" />
+
+<h2> XÁC NHẬN ĐƠN HÀNG </h2>
+<h3> Thông tin đơn hàng </h3>
+<div>
+    <p> <strrong> Mã đơn hàng: </strrong> @Model.OrderID </p>
+    <p> <strrong> Ngày đặt hàng: </strrong> @Model.OrderDate </p>
+    <p> <strrong> Tổng số tiền: </strrong> @Model.TotalAmount </p>
+    <p> <strrong> Trạng thái thanh toán: </strrong> @Model.PaymentStatus </p>
+    <p> <strrong> Phương thức thanh toán: </strrong> @Model.PaymentStatus </p>
+    <p> <strrong> Phương thức giao hàng: </strrong> @Model.DeliveryMethod</p>
+    <p> <strrong> Địa chỉ giao hàng: </strrong> @Model.ShippingAddress </p>
+</div>
+
+<h3>Chi tiết đơn hàng</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th> Sản phẩm </th>
+            <th> Số lượng </th>
+            <th> Đơn giá </th>
+            <th> Tổng giá </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderDetails)
+        {
+            <tr>
+                <td> @item.Product.ProductName </td>
+                <td> @item.Quantity </td>
+                <td> @item.UnitPrice </td>
+                <td> @item.TotalPrice </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

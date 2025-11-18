@@ -1,0 +1,48 @@
+﻿@model IEnumerable<LapTrinh.Models.Order>
+@{
+    ViewBag.Title = "OrderHistory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" type="text/css" href="~/Content/myStyle/CustomerHome.css" />
+
+<h2> LỊCH SỬ ĐƠN HÀNG </h2>
+<hr />
+@if (Model != null && Model.Any())
+{
+    <table class="table simple-history-table">
+        <thead>
+            <tr>
+                <th> Mã đơn hàng </th>
+                <th> Ngày đặt </th>
+                <th> Địa chỉ giao hàng </th>
+                <th class="text-right"> Tổng tiền </th>
+                <th> Trạng thái thanh toán </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td> @order.OrderID </td>
+                    <td> @order.OrderDate.ToString("dd/MM/yyyy HH:mm") </td>
+                    <td> @order.ShippingAddress </td>
+                    <td class="text-right"> @order.TotalAmount.ToString("N0") VNĐ </td>
+                    <td>
+                        <span class="status-badge status-@order.PaymentStatus.Replace(" ", "").ToLower()">
+                            @order.PaymentStatus
+                        </span>
+                    </td>
+                    <td>
+                        @* Sử dụng class simple-link để tối giản hóa nút *@
+                        @Html.ActionLink("Xem chi tiết", "OrderSuccess", "Order", new { id = order.OrderID }, new { @class = "simple-link" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="no-order-message">Bạn chưa có đơn hàng nào.</p>
+}

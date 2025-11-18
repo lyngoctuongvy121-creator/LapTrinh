@@ -1,0 +1,102 @@
+﻿@model LapTrinh.Models.ViewModel.CheckoutVM
+@{
+    ViewBag.Title = "Checkout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" type="text/css" href="~/Content/myStyle/CustomerHome.css" />
+
+<script>
+    function enableAddressEdit() {
+        document.getElementById("shippingAddress").removeAttribute("readonly");
+        document.getElementById("newAddressGroup").style.display = "block";
+    }
+
+    function updateShippingAddress() {
+        var newAddress = document.getElementById("newShippingAddress").value;
+        if (newAddress) {
+            document.getElementById("shippingAddress").value = newAddress;
+        }
+    }
+</script>
+
+<div class="checkout-page-simple simple-form-layout">
+    <h2> ĐẶT HÀNG </h2>
+    @using (Html.BeginForm("Checkout", "Order", FormMethod.Post, new { @class = "simple-form", role = "form" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <h3> Thông tin đơn hàng </h3>
+        <div class="form-section">
+            <table class="table simple-product-table">
+                <thead>
+                    <tr>
+                        <th colspan="2"> Sản phẩm </th>
+                        <th> Số lượng </th>
+                        <th class="text-right"> Đơn giá </th>
+                        <th class="text-right"> Thành tiền </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <tr>
+                            <td class="product-img-cell"><img src="@item.ProductImage" /></td>
+                            <td>@item.ProductName</td>
+                            <td>@item.Quantity</td>
+                            <td class="text-right">@item.UnitPrice</td>
+                            <td class="text-right">@item.TotalPrice</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <hr /> <h3> Thông tin giao hàng </h3>
+
+        <div class="form-field-group">
+            @Html.Label("Tên", new { @class = "simple-label" })
+            <div class="input-with-button">
+                @Html.TextBoxFor(m => m.ShippingAddress, new
+                {
+                    @class = "form-control simple-input",
+                    @readonly = "readonly",
+                    @id = "shippingAddress"
+                })
+                <button type="button" class="btn btn-link simple-edit-btn" onclick="enableAddressEdit()"> Chỉnh sửa </button>
+            </div>
+            @Html.ValidationMessageFor(m => m.ShippingAddress)
+        </div>
+
+        <div class="form-field-group" id="newAddressGroup" style="display: none;">
+            @Html.Label("Địa chỉ mới", new { @class = "simple-label" })
+            <input type="text" id="newShippingAddress" class="form-control simple-input" />
+        </div>
+
+        <div class="form-field-group radio-list">
+            @Html.Label("Phương thức giao hàng", new { @class = "simple-label" })
+            @Html.RadioButtonFor(m => m.ShippingMethod, "Giao hàng nhanh") <label>Giao hàng nhanh</label> <br />
+            @Html.RadioButtonFor(m => m.ShippingMethod, "Giao hàng tiết kiệm") <label>Giao hàng tiết kiệm</label>
+            @Html.ValidationMessageFor(m => m.ShippingMethod)
+        </div>
+
+        <div class="form-field-group radio-list">
+            @Html.Label("Phương thức thanh toán", new { @class = "simple-label" })
+            @Html.RadioButtonFor(m => m.PaymentMethod, "Tiền mặt") <label>Tiền mặt</label> <br />
+            @Html.RadioButtonFor(m => m.PaymentMethod, "Paypal") <label>Paypal</label> <br />
+            @Html.RadioButtonFor(m => m.PaymentMethod, "Mua trước trả sau") <label>Mua trước trả sau</label>
+            @Html.ValidationMessageFor(m => m.PaymentMethod)
+        </div>
+
+        <hr />
+
+        <div class="form-field-group total-display">
+            @Html.LabelFor(m => m.TotalAmount, new { @class = "simple-label" })
+            @Html.TextBoxFor(m => m.TotalAmount, new { @class = "form-control simple-input total-input", @readonly = "readonly" })
+            @Html.ValidationMessageFor(m => m.TotalAmount)
+        </div>
+
+        <div class="form-field-group submit-group">
+            <input type="submit" value="Đặt hàng" class="btn btn-success simple-submit-btn" onclick="updateShippingAddress()" />
+        </div>
+    }
+</div>

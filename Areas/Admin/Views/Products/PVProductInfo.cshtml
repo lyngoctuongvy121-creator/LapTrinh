@@ -1,0 +1,33 @@
+﻿@model LapTrinh.Models.Product
+
+<head>
+    <style>
+        img {
+            height: 200px;
+            max-width: 200px;
+        }
+    </style>
+</head>
+
+<div class="container-fluid">
+    <div class="div-horzontal bg-light">
+        <div class="col-md-3">
+            <img src="@Html.DisplayFor(model => model.ProductImage)" />
+        </div>
+        <div class="col-md-9 bg-light">
+            <dl>
+                <dt> Tên sản phẩm </dt>
+                <dd> @Html.DisplayFor(model => model.ProductName) </dd>
+
+                <dt> Mô tả </dt>
+                <dd> @Html.DisplayFor(model => model.ProductDescription) </dd>
+
+                <dt> Đơn giá </dt>
+                <dd> @Html.DisplayFor(model => model.ProductPrice) </dd>
+
+                <dt> Danh mục </dt>
+                <dd> @Html.DisplayFor(model => model.Category.CategoryName) </dd>
+            </dl>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,134 @@
+﻿@model LapTrinh.Models.ViewModel.ProductDetailsVM
+@{
+    ViewBag.Title = "ProductDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<head>
+    <style>
+
+        .pro {
+            padding: 50px 10px 50px 10px;
+            background-color: ghostwhite;
+        }
+
+        .product-image-inline-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Căn trên cùng */
+            padding: 10px;
+        }
+
+            .product-image-inline-container img {
+                max-height: 200px; /* Điều chỉnh kích thước ảnh phù hợp với mẫu */
+                max-width: 100%;
+                object-fit: contain;
+                margin-top: 5px; /* Đẩy ảnh xuống một chút cho cân đối */
+            }
+
+        .pro-price {
+            font-weight: bolder;
+            font-size: 2em; /* Tăng kích thước giá */
+            color: red;
+            margin: 15px 0;
+        }
+
+        .pro-sale {
+            font-weight: normal;
+            color: #666;
+        }
+
+        .info-section {
+            padding: 10px 20px;
+            background-color: white;
+            margin: 10px 0;
+        }
+
+        .sidebar-section {
+            background-color: white;
+            margin: 10px 0;
+            padding: 20px;
+            border: 1px solid #ccc; /* Thêm border nhẹ cho sidebar */
+        }
+
+        .estimated-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<div class="container-fluid pro">
+    <div class="row">
+        @* Khối ở giữa: Thông tin sản phẩm + Sản phẩm liên quan *@
+        <div class="col-md-6 info-section">
+            @* Phần thông tin sản phẩm *@
+            <div class="row" style="margin-bottom: 20px;">
+                @* Cột 1: Ảnh sản phẩm *@
+                <div class="col-md-4 product-image-inline-container">
+                    <img src="@Model.product.ProductImage" alt="@Model.product.ProductName" />
+                </div>
+
+                @* Cột 2: Thông tin chi tiết *@
+                <div class="col-md-8">
+                    <h4><strong>@Html.DisplayFor(model => model.product.ProductName)</strong></h4>
+                    <p class="pro-sale">Đã bán:&nbsp; @Model.product.OrderDetails.Count | Danh mục: &nbsp; @Model.product.Category.CategoryName</p>
+
+                    <div class="pro-price">
+                        @Model.product.ProductPrice.ToString("N0") VNĐ
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <hr />
+                <h5><strong>Mô tả</strong></h5>
+                <p>@Model.product.ProductDescription</p>
+                <hr />
+            </div>
+
+
+            @* Khối Related Product (Sản phẩm tương tự) *@
+            <div>
+                <h5><strong></strong></h5>
+                @Html.Partial("_PVRelateProduct", Model)
+            </div>
+
+        </div>
+
+        @* Khối bên phải (Sidebar): Giỏ hàng + Sản phẩm bán chạy *@
+        <div class="col-md-3 sidebar-section">
+            <div class="form-group">
+                @* Phần thêm vào giỏ hàng *@
+                @using (Html.BeginForm("ProductDetails", "Home", FormMethod.Get))
+                {
+                    <h5><strong>Số lượng</strong></h5>
+                    <p>
+                        @* THÊM ID CHO TEXTBOX để JS nhận diện *@
+                        @Html.TextBoxFor(model => model.quantity, new { @class = "form-control", @type = "number", @min = 1, id = "txtQuantity" })
+                    </p>
+
+                    <h5><strong>Tạm tính</strong></h5>
+                    @* THÊM ID CHO PHẦN HIỂN THỊ GIÁ TẠM TÍNH *@
+                    <p class="estimated-value" id="estimatedValueDisplay">@Model.estimatedValue.ToString("N0") VNĐ</p>
+
+                    <p>
+                        @Html.ActionLink("Thêm vào giỏ hàng", "AddToCart", "Cart",
+                            new { id = Model.product.ProductID, quantity = Model.quantity },
+                            new { @class = "btn btn-success" })
+                    </p>
+                }
+                <hr />
+            </div>
+
+            @* Khối TopProduct (Sản phẩm bán chạy) *@
+            <div>
+                <h5><strong></strong></h5>
+                @Html.Partial("_PVTopProduct", Model)
+            </div>
+
+        </div>
+    </div>
+</div>
